@@ -44,3 +44,7 @@ Ces pages sont privées tant qu'elles ne sont pas partagées depuis claude.ai.
 ## Usage de l'IA
 
 Claude (Anthropic) a servi à l'analyse des audits, à la collecte de données publiques, à la construction des maquettes et à la rédaction. Tout genre ou chiffre produit par une IA est marqué « Genre choisi par l'IA » ou « choix IA ».
+
+## Autres projets
+
+`autres-projets/etoro-pea/` : « Et si eToro devenait le PEA de ses clients ? », étude stratégique (décembre 2026), présentation finale en PDF. Projet distinct de LSM Veille.
