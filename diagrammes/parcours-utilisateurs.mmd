@@ -1,0 +1,37 @@
+flowchart TD
+    subgraph PA["Parcours A : Décideur LSM (Programmation / Pricing)"]
+        A1["A1. Synthèse de la semaine<br/>filtres : Grande Seine, décembre 2026"] --> A2["A2. Alerte : catégorie 4 épuisée<br/>Le Roi Soleil, Dôme de Paris"]
+        A2 --> A3["A3. Calendrier par genre<br/>chevauchement du 22 au 27 décembre"]
+        A3 --> A4["A4. Fiche représentation concurrente<br/>grille, épuisés, tension, preuve"]
+        A4 --> AQ{"Type de décision ?"}
+        AQ -->|"Tarif"| A5a["A5a. Comparateur<br/>prix facial, prix réservable, premium"]
+        AQ -->|"Calendrier"| A5b["A5b. Recherche historique<br/>densité par mois, vitesse t1/t2"]
+        A5a --> A6{"A6. Fiabilité suffisante ?<br/>méthode, marge, 2 relevés"}
+        A5b --> A6
+        A6 -->|"Non : un seul relevé"| AW["Attendre le relevé suivant"]
+        AW --> A4
+        A6 -->|"Oui"| A7["A7. Décision tarifaire ou calendaire"]
+        A7 --> A8["A8. Export CSV ou PDF sourcé"]
+    end
+
+    subgraph PB["Parcours B : Chargé de veille / Data Analyst"]
+        B1["B1. Nouveau relevé<br/>représentations de la semaine"] --> B2{"B2. Type d'entrée ?"}
+        B2 -->|"Capture"| B3
+        B2 -->|"Fichier de l'agent IA"| B3
+        B2 -->|"Saisie manuelle"| B3
+        B3{"B3. Conformité :<br/>page publique, hors achat, source autorisée ?"}
+        B3 -->|"Non"| BX["Import refusé :<br/>saisie du seul statut public"]
+        B3 -->|"Oui"| B4["B4. Rattacher à une représentation<br/>identifiant stable"]
+        B4 --> BF{"Format ?"}
+        BF -->|"Capture"| B5a["B5a. Masquage puis lecture par l'IA<br/>valeurs marquées comme proposées"]
+        BF -->|"Fichier"| B5b["B5b. Contrôle des champs<br/>et des doublons"]
+        BF -->|"Saisie"| B6
+        B5a --> B6["B6. Normalisation<br/>genre, statut, prix, exclusions"]
+        B5b --> B6
+        B6 --> B7{"B7. Validation humaine"}
+        B7 -->|"Corriger"| B6
+        B7 -->|"Valider"| B8["B8. Historisation<br/>nouveau relevé tn, rien n'est écrasé"]
+        B8 --> B9["B9. Recalcul des indicateurs<br/>et nouvelles alertes"]
+    end
+
+    B9 -.->|"Alertes visibles par le décideur"| A1

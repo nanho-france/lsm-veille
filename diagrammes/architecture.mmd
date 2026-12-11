@@ -1,0 +1,54 @@
+flowchart TD
+    START(["Ouverture de l'application"]) --> FILTRES["Bandeau des filtres globaux persistants<br/>Pôle LSM · Salle · Genre commun · Période"]
+    FILTRES --> MENU{"Menu principal"}
+
+    subgraph NAV["Navigation : 5 espaces"]
+        MENU --> E1["1. Tableau de bord et Synthèse<br/>indicateurs de la semaine · carte genre x salle · faits marquants · recommandations"]
+        MENU --> E2["2. Veille à venir<br/>représentations à venir · alertes · calendrier mensuel"]
+        MENU --> E3["3. Recherche historique<br/>relevés t1, t2, tn · tendances · archive des preuves"]
+        MENU --> E4["4. Comparateur<br/>grilles côte à côte · disponibilités · contexte de salle · export"]
+        MENU --> E5["5. Import et Collecte<br/>nouveau relevé · captures · CSV / JSON · validation · agent IA · conformité"]
+        E1 --> FICHE["Fiche représentation<br/>grille · statut · tension · historique · preuve"]
+        E2 --> FICHE
+        E3 --> FICHE
+        FICHE -->|"Ajouter au comparateur"| E4
+        FICHE -->|"Voir l'historique"| E3
+    end
+
+    subgraph P1["Parcours 1 : Décideur LSM"]
+        P1A["Filtres : Pôle = Grande Seine, Période = décembre 2026"] --> P1B["Tableau de bord : fait marquant et alerte"]
+        P1B --> P1C["Veille à venir : calendrier, conflit détecté"]
+        P1C --> P1D["Fiche représentation concurrente :<br/>grille, catégories épuisées, tension, preuve"]
+        P1D --> P1E{"Type de signal ?"}
+        P1E -->|"Opportunité tarifaire"| P1F["Comparateur : grilles et disponibilités côte à côte"]
+        P1E -->|"Conflit de programmation"| P1G["Recherche historique : densité par mois et vitesse t1/t2"]
+        P1F --> P1H{"Méthode et marge vérifiées ?"}
+        P1G --> P1H
+        P1H -->|"Un seul relevé"| P1I["Mention : vitesse t1/t2 indisponible"]
+        P1I --> P1J["Export CSV ou PDF du comparatif sourcé"]
+        P1H -->|"Oui"| P1J
+    end
+
+    subgraph P2["Parcours 2 : Chargé de veille"]
+        P2A["Import et Collecte : nouveau relevé"] --> P2B{"Type d'entrée ?"}
+        P2B -->|"Capture d'écran"| P2C
+        P2B -->|"Relevé Ticketmaster CSV / JSON"| P2C
+        P2B -->|"Saisie manuelle"| P2C
+        P2C{"Conformité : page publique, hors achat,<br/>source autorisée ?"}
+        P2C -->|"Non"| P2X["Import refusé : saisir le seul statut public"]
+        P2C -->|"Oui"| P2D["Rattacher à une représentation<br/>identifiant stable"]
+        P2D --> P2E{"Format ?"}
+        P2E -->|"Capture"| P2F["L'IA lit l'image et propose les valeurs"]
+        P2E -->|"Fichier de l'agent"| P2G["Contrôle du format et des doublons"]
+        P2E -->|"Saisie"| P2H
+        P2F --> P2H["Normalisation : genre, statut, prix, exclusions"]
+        P2G --> P2H
+        P2H --> P2I{"Validation humaine"}
+        P2I -->|"Corriger"| P2H
+        P2I -->|"Valider"| P2J["Historisation : nouveau relevé tn,<br/>preuve et journal de conformité"]
+        P2J --> P2K["Recalcul des indicateurs et des alertes"]
+    end
+
+    E1 -.-> P1A
+    E5 -.-> P2A
+    P2K -.->|"Nouvelles alertes"| E2
